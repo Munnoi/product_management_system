@@ -18,6 +18,13 @@ def update_product(request, id):
 
     return render(request, "update_product.html", {"product": product})
         
+def display_products(request):
+    products = Product.objects.all() # lists all products.
+    return render(request, "display_products.html", {"products": products})
+
+def index(request):
+    products = Product.objects.all()
+    return render(request, 'index.html', {'products': products})
 
 def delete_product(request, id):
     product = get_object_or_404(Product, id=id)
