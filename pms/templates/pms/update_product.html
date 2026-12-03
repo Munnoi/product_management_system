@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>update page</title>
+</head>
+<body>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" placeholder="Enter the product name..." name="prod_name">
+        <select name="category">
+            <option value="electronics">Electronics</option>
+            <option value="clothing">Clothing</option>
+            <option value="food">Food</option>
+            <option value="accessories">Accessories</option>
+        </select>
+        <input type="number" step="any" placeholder="Enter the product price..." name="price">
+        <input type="number" placeholder="Enter the product quantity..." name="quantity">
+        <button type="submit">Edit</button>
+    </form> 
+</body>
+</html>
