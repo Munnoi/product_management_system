@@ -1,23 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>update page</title>
-</head>
-<body>
+  </head>
+  <body>
     <form method="POST">
-        {% csrf_token %}
-        <input type="text" placeholder="Enter the product name..." name="prod_name">
-        <select name="category">
-            <option value="electronics">Electronics</option>
-            <option value="clothing">Clothing</option>
-            <option value="food">Food</option>
-            <option value="accessories">Accessories</option>
-        </select>
-        <input type="number" step="any" placeholder="Enter the product price..." name="price">
-        <input type="number" placeholder="Enter the product quantity..." name="quantity">
-        <button type="submit">Edit</button>
-    </form> 
-</body>
+      {% csrf_token %}
+
+      <input
+        type="text"
+        placeholder="Enter the product name..."
+        name="prod_name"
+        value="{{ product.product_name }}"
+      /><br />
+
+      <select name="category">
+        <option
+          value="electronics"
+          {%
+          if
+          product.category=""
+          ="electronics"
+          %}selected{%
+          endif
+          %}
+        >
+          Electronics
+        </option>
+
+        <option
+          value="clothing"
+          {%
+          if
+          product.category=""
+          ="clothing"
+          %}selected{%
+          endif
+          %}
+        >
+          Clothing
+        </option>
+
+        <option
+          value="food"
+          {%
+          if
+          product.category=""
+          ="food"
+          %}selected{%
+          endif
+          %}
+        >
+          Food
+        </option>
+
+        <option
+          value="accessories"
+          {%
+          if
+          product.category=""
+          ="accessories"
+          %}selected{%
+          endif
+          %}
+        >
+          Accessories
+        </option></select
+      ><br />
+
+      <input
+        type="number"
+        step="any"
+        placeholder="Enter the product price..."
+        name="price"
+        value="{{ product.price }}"
+      /><br />
+
+      <input
+        type="number"
+        placeholder="Enter the product quantity..."
+        name="quantity"
+        value="{{ product.quantity }}"
+      /><br />
+
+      <button type="submit">Edit</button>
+    </form>
+  </body>
 </html>
